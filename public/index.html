@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UniversitIA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <span class="eyebrow">Agente inteligente</span>
+      <h1>UniversitIA</h1>
+      <p>Encuentra la universidad que se ajusta a tu presupuesto, tu área y tus prioridades.</p>
+    </div>
+    <span id="connection-status">Comprobando servidor…</span>
+  </header>
+  <main class="app-shell">
+    <section class="product-intro" aria-labelledby="form-title">
+      <h2 id="form-title">Cuéntanos qué buscas</h2>
+      <p id="form-help">Completa los tres campos. No escribas datos sensibles.</p>
+      <div class="quick-prompts" aria-label="Ejemplos">
+        <button type="button" id="example-button" data-presupuesto="100000" data-especialidad="Tecnología/Cómputo" data-prioridad="Empleabilidad rápida">Usar caso de ejemplo</button>
+      </div>
+      <form id="agent-form" class="form-grid">
+        <div class="field">
+          <label for="presupuesto">Presupuesto anual disponible (USD)</label>
+          <input type="number" id="presupuesto" name="presupuesto" min="500" step="100" required aria-describedby="presupuesto-help">
+          <p id="presupuesto-help" class="field-help">Incluye colegiatura y costo de vida.</p>
+        </div>
+
+        <div class="field">
+          <label for="especialidad">¿Qué área te interesa?</label>
+          <select id="especialidad" name="especialidad" required>
+            <option value="" disabled selected>Selecciona un área</option>
+            <option value="Medicina/Clínica">Medicina/Clínica</option>
+            <option value="Ciencias del Comportamiento">Ciencias del Comportamiento</option>
+            <option value="Física/Ciencias Formales">Física/Ciencias Formales</option>
+            <option value="Biología/Ciencias de la Tierra">Biología/Ciencias de la Tierra</option>
+            <option value="Tecnología/Cómputo">Tecnología/Cómputo</option>
+            <option value="Ingeniería/Industria">Ingeniería/Industria</option>
+            <option value="Economía/Negocios">Economía/Negocios</option>
+            <option value="Derecho/Política">Derecho/Política</option>
+            <option value="Artes/Diseño">Artes/Diseño</option>
+          </select>
+        </div>
+
+        <div class="field field-wide">
+          <label for="prioridad">¿Qué es lo más importante para ti?</label>
+          <select id="prioridad" name="prioridad" required>
+            <option value="" disabled selected>Selecciona una prioridad</option>
+            <option value="Ajustarme a mi presupuesto">Ajustarme a mi presupuesto</option>
+            <option value="Prestigio e investigación">Prestigio e investigación</option>
+            <option value="Seguridad y adaptación">Seguridad y adaptación</option>
+            <option value="Empleabilidad rápida">Empleabilidad rápida</option>
+          </select>
+        </div>
+
+        <div class="actions field-wide">
+          <button id="submit-button" type="submit">Buscar universidades</button>
+          <button id="clear-button" type="button">Limpiar</button>
+        </div>
+      </form>
+      <p id="status-message" role="status" aria-live="polite"></p>
+      <div id="loading-panel" role="status" hidden>Consultando el modelo local…</div>
+    </section>
+    <section id="result-panel" class="result-panel" aria-live="polite" hidden>
+      <span id="result-confidence"></span>
+      <h2 id="result-title"></h2>
+      <p id="result-answer"></p>
+      <h3>Universidades sugeridas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Top</th>
+              <th>Universidad</th>
+              <th>País</th>
+              <th>Costo total</th>
+              <th>Puntaje</th>
+              <th>Importancia</th>
+              <th>Alertas</th>
+            </tr>
+          </thead>
+          <tbody id="result-recommendations"></tbody>
+        </table>
+      </div>
+      <p id="result-warning" hidden></p>
+      <small id="result-date"></small>
+      <details><summary>Ver respuesta técnica</summary><pre id="technical-response"></pre></details>
+    </section>
+    <aside class="history-panel">
+      <div>
+        <h2>Historial local</h2>
+        <button id="clear-history-button" type="button">Limpiar historial</button>
+      </div>
+      <ul id="history-list"></ul>
+    </aside>
+  </main>
+  <footer>UniversitIA puede equivocarse. Verifica cada decisión importante con un consejero oficial.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
